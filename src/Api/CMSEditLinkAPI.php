@@ -36,9 +36,8 @@ class CMSEditLinkAPI
         $modelAdmin = $modelAdminDetails['MyModelAdminClassObject'] ?? null;
         if ($modelAdmin) {
             return $modelAdmin->getLinkForModelClass($objectOrClassName, $action);
-        } else {
-            user_error('No model admin found for ' . $objectOrClassName, E_USER_NOTICE);
         }
+        user_error('No model admin found for ' . $objectOrClassName, E_USER_NOTICE);
 
         return '404-no-cms-list-found';
     }
@@ -67,7 +66,7 @@ class CMSEditLinkAPI
         $objectToEdit = self::get_data_object($objectOrClassName);
         if ($objectToEdit instanceof DataObject) {
             $modelNameToEdit = $objectToEdit->ClassName;
-            $id = $objectToEdit->exists() ? $objectOrClassName->ID : 0;
+            $id = $objectToEdit->exists() ? $objectToEdit->ID : 0;
         } else {
             user_error('$objectOrClassName is not set correctly.', E_USER_NOTICE);
 
@@ -81,13 +80,12 @@ class CMSEditLinkAPI
                     Director::baseURL(),
                     $securityAdmin->getCMSEditLinkForManagedDataObject($objectToEdit)
                 );
-            } else {
-                $name = $objectToEdit->ClassName === Member::class ? 'Members' : 'Groups';
-                return Controller::join_links(
-                    Director::baseURL(),
-                    'admin/security/EditForm/field/' . $name . '/item/' . $objectToEdit->ID . '/edit'
-                );
             }
+            $name = $objectToEdit->ClassName === Member::class ? 'Members' : 'Groups';
+            return Controller::join_links(
+                Director::baseURL(),
+                'admin/security/EditForm/field/' . $name . '/item/' . $objectToEdit->ID . '/edit'
+            );
         }
 
         $overWrites = Config::inst()->get(self::class, 'overwrites');

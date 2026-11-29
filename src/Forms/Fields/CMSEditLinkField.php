@@ -47,7 +47,7 @@ class CMSEditLinkField extends HTMLReadonlyField
             $link = $this->findLink($linkedObject);
             if ($link) {
                 $description = $this->findLabelDescription($linkedObject, $methodOrVariable);
-                $content = '<button class="cms-edit-link btn btn-outline-secondary btn-sm edit"><a href="' . $link . '" target="_blank">' . Convert::raw2xml($description) . '</a></button>';
+                $content = '<button class="cms-edit-link btn btn-outline-secondary btn-sm edit"><a href="' . Convert::raw2att($link) . '" target="_blank">' . Convert::raw2xml($description) . '</a></button>';
             }
         }
 
@@ -75,9 +75,11 @@ class CMSEditLinkField extends HTMLReadonlyField
         if (! $link) {
             if ($linkedObject instanceof Member) {
                 return '/admin/security/users/EditForm/field/users/item/' . $linkedObject->ID;
-            } elseif ($linkedObject instanceof Group) {
+            }
+            if ($linkedObject instanceof Group) {
                 return '/admin/security/groups/EditForm/field/groups/item/' . $linkedObject->ID;
-            } elseif ($linkedObject->hasMethod('Link')) {
+            }
+            if ($linkedObject->hasMethod('Link')) {
                 return $linkedObject->Link();
             }
         }
