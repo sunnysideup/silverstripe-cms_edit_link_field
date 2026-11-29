@@ -75,9 +75,11 @@ class CMSEditLinkField extends HTMLReadonlyField
         if (! $link) {
             if ($linkedObject instanceof Member) {
                 return '/admin/security/users/EditForm/field/users/item/' . $linkedObject->ID;
-            } elseif ($linkedObject instanceof Group) {
+            }
+            if ($linkedObject instanceof Group) {
                 return '/admin/security/groups/EditForm/field/groups/item/' . $linkedObject->ID;
-            } elseif ($linkedObject->hasMethod('Link')) {
+            }
+            if ($linkedObject->hasMethod('Link')) {
                 return $linkedObject->Link();
             }
         }
