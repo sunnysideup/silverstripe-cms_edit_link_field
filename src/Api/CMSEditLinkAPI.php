@@ -66,7 +66,7 @@ class CMSEditLinkAPI
         $objectToEdit = self::get_data_object($objectOrClassName);
         if ($objectToEdit instanceof DataObject) {
             $modelNameToEdit = $objectToEdit->ClassName;
-            $id = $objectToEdit->exists() ? $objectOrClassName->ID : 0;
+            $id = $objectToEdit->exists() ? $objectToEdit->ID : 0;
         } else {
             user_error('$objectOrClassName is not set correctly.', E_USER_NOTICE);
 

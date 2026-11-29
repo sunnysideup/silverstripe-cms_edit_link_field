@@ -47,7 +47,7 @@ class CMSEditLinkField extends HTMLReadonlyField
             $link = $this->findLink($linkedObject);
             if ($link) {
                 $description = $this->findLabelDescription($linkedObject, $methodOrVariable);
-                $content = '<button class="cms-edit-link btn btn-outline-secondary btn-sm edit"><a href="' . $link . '" target="_blank">' . Convert::raw2xml($description) . '</a></button>';
+                $content = '<button class="cms-edit-link btn btn-outline-secondary btn-sm edit"><a href="' . Convert::raw2att($link) . '" target="_blank">' . Convert::raw2xml($description) . '</a></button>';
             }
         }
 
