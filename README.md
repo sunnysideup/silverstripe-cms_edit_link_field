@@ -8,13 +8,17 @@
 [![Monthly Downloads](https://poser.pugx.org/sunnysideup/cms_edit_link_field/d/monthly)](https://packagist.org/packages/sunnysideup/cms_edit_link_field)
 
 
-## Documentation
+## TL;DR
 
-
-
- * [Developer Docs](docs/en/INDEX.md)
- * [User Guide](docs/en/userguide.md)
- * [API Docs](http://docs.ssmods.com/sunnysideup/cms_edit_link_field/classes.xhtml)
+Create a form field that links to any object:
+```php
+CMSEditLinkField::create(
+      $fieldName = 'Parent',
+      $title = 'Edit my parent',
+      $linkedObject = $this->Parent()
+ );
+ 
+ ```
 
 
 ## Requirements
