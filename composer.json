@@ -17,6 +17,7 @@
     }
   ],
   "require": {
+    "php": "^8.4",
     "silverstripe/recipe-cms": "^6.0"
   },
   "extra": {},
